@@ -5,9 +5,27 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
+  {
+    files: ["src/app/(public)/**/*"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@/lib/db/adminRepo",
+              message: "adminRepo contains cost details. Use publicRepo for public pages."
+            },
+            {
+              name: "@/modules/pricing",
+              message: "Pricing calculations contain margin/cost data. Do not import in public routes."
+            }
+          ]
+        }
+      ]
+    }
+  },
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
     "build/**",
