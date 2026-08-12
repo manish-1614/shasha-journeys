@@ -1,26 +1,18 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { publicRepo } from '@/lib/db/publicRepo';
+import { MOCK_PUBLIC_PACKAGES, PublicPackage } from '@/lib/db/publicRepo';
 import { MapPin, Calendar, Compass, ArrowRight } from 'lucide-react';
 
-export const revalidate = 86400; // 24 hours ISR
+export default function JourneysIndexPage() {
+  const [verticalFilter, setVerticalFilter] = useState<'all' | 'ladakh' | 'kumaon'>('all');
 
-interface PageProps {
-  searchParams: Promise<{ vertical?: string; difficulty?: string }>;
-}
+  const publishedPackages = MOCK_PUBLIC_PACKAGES.filter((p) => p.status === 'published');
 
-export default async function JourneysIndexPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-  const allPackages = await publicRepo.listPackages();
-
-  const filteredPackages = allPackages.filter((pkg) => {
-    if (params.vertical) {
-      const v = params.vertical.toLowerCase();
-      if (v === 'ladakh' && !pkg.vertical.toLowerCase().includes('ladakh')) return false;
-      if (v === 'kumaon' && !pkg.vertical.toLowerCase().includes('kumaon')) return false;
-    }
-    if (params.difficulty && pkg.difficulty !== params.difficulty) {
-      return false;
-    }
+  const filteredPackages = publishedPackages.filter((pkg) => {
+    if (verticalFilter === 'ladakh' && !pkg.vertical.toLowerCase().includes('ladakh')) return false;
+    if (verticalFilter === 'kumaon' && !pkg.vertical.toLowerCase().includes('kumaon')) return false;
     return true;
   });
 
@@ -43,36 +35,39 @@ export default async function JourneysIndexPage({ searchParams }: PageProps) {
       {/* Filter Tabs */}
       <div className="flex flex-wrap items-center justify-center gap-3 py-4 border-y border-amber-500/10 text-xs font-mono">
         <span className="text-amber-400/70 mr-2">Vertical:</span>
-        <Link
-          href="/journeys"
+        <button
+          type="button"
+          onClick={() => setVerticalFilter('all')}
           className={`px-4 py-2 rounded-lg border transition-colors ${
-            !params.vertical
+            verticalFilter === 'all'
               ? 'bg-orange-600 border-orange-500 text-white font-bold'
               : 'glass-panel border-amber-500/20 text-amber-200 hover:bg-slate-900'
           }`}
         >
           All Verticals
-        </Link>
-        <Link
-          href="/journeys?vertical=ladakh"
+        </button>
+        <button
+          type="button"
+          onClick={() => setVerticalFilter('ladakh')}
           className={`px-4 py-2 rounded-lg border transition-colors ${
-            params.vertical === 'ladakh'
+            verticalFilter === 'ladakh'
               ? 'bg-orange-600 border-orange-500 text-white font-bold'
               : 'glass-panel border-amber-500/20 text-amber-200 hover:bg-slate-900'
           }`}
         >
           Ladakh & Zanskar
-        </Link>
-        <Link
-          href="/journeys?vertical=kumaon"
+        </button>
+        <button
+          type="button"
+          onClick={() => setVerticalFilter('kumaon')}
           className={`px-4 py-2 rounded-lg border transition-colors ${
-            params.vertical === 'kumaon'
+            verticalFilter === 'kumaon'
               ? 'bg-orange-600 border-orange-500 text-white font-bold'
               : 'glass-panel border-amber-500/20 text-amber-200 hover:bg-slate-900'
           }`}
         >
           Kumaon–Garhwal
-        </Link>
+        </button>
       </div>
 
       {/* Package Cards Grid */}
