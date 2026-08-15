@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { Users, Truck, ShieldCheck, HelpCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Users, Car, ShieldCheck, HelpCircle, ArrowRight, CheckCircle2, ShieldAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'How Our Pricing Works — Private Himalayan Group Journeys | ShaSha Journeys',
-  description: 'Learn how ShaSha Journeys quotes custom Himalayan travel for private groups of 4 to 8. Vehicle count models, inclusions, payment terms, and cancellation policies.',
+  description: 'Learn how ShaSha Journeys quotes custom Himalayan travel for private groups of 2 to 8. Vehicle tiering, inclusions, payment terms, and cancellation policies.',
 };
 
 export default function PricingExplainerPage() {
@@ -14,13 +14,13 @@ export default function PricingExplainerPage() {
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 border border-amber-500/20 text-amber-300 text-xs font-mono">
           <HelpCircle className="w-3.5 h-3.5 text-orange-400" />
-          <span>Transparent Private Group Model</span>
+          <span>Transparent Private Group Commercial Model</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-amber-100">
           How Our Pricing Works
         </h1>
-        <p className="text-base text-amber-100/70 leading-relaxed">
-          Why we don’t run automated checkout buttons or fixed per-seat fares—and how we calculate custom group quotes for your private departure.
+        <p className="text-base text-amber-100/70 leading-relaxed font-sans">
+          Why we don’t run automated checkout buttons or public per-seat fares—and how we calculate deterministic group quotes for your private departure.
         </p>
       </div>
 
@@ -30,9 +30,9 @@ export default function PricingExplainerPage() {
           <div className="w-10 h-10 rounded-xl bg-orange-950/60 border border-orange-500/30 flex items-center justify-center text-orange-400 font-bold font-mono">
             01
           </div>
-          <h3 className="font-serif text-xl font-bold text-amber-100">Private Group Only (4–8 Pax)</h3>
+          <h3 className="font-serif text-xl font-bold text-amber-100">Private Groups (2–8 Pax)</h3>
           <p className="text-xs text-amber-100/70 leading-relaxed">
-            We never sell solo seats or pair you with strangers. Every vehicle and guide is dedicated exclusively to your pre-formed group.
+            We never sell individual seats or pair you with strangers. Every vehicle, homestay arrangement, and trip captain is dedicated exclusively to your intact group.
           </p>
         </div>
 
@@ -40,9 +40,9 @@ export default function PricingExplainerPage() {
           <div className="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold font-mono">
             02
           </div>
-          <h3 className="font-serif text-xl font-bold text-amber-100">Two Vehicle Tiers</h3>
+          <h3 className="font-serif text-xl font-bold text-amber-100">Three Vehicle Tiers</h3>
           <p className="text-xs text-amber-100/70 leading-relaxed">
-            Groups of <strong>4–5 travellers get 1 private vehicle</strong> (Innova / Scorpio). Groups of <strong>6–8 travellers get 2 vehicles</strong> for added space and safety.
+            Groups of <strong>2–3 pax get 1 Sedan</strong> (where allowed). Groups of <strong>4–6 pax get 1 4x4 SUV</strong>. Groups of <strong>7–8 pax get 2 4x4 SUVs</strong> for mountain trail safety (`FR-020`).
           </p>
         </div>
 
@@ -52,15 +52,15 @@ export default function PricingExplainerPage() {
           </div>
           <h3 className="font-serif text-xl font-bold text-amber-100">Lead Booker Model</h3>
           <p className="text-xs text-amber-100/70 leading-relaxed">
-            One group organizer accepts the quote, pays the 20% advance, and contracts on behalf of the group. Simple, single-point communication.
+            Exactly one group organizer contracts and pays the 40% advance on behalf of the group (`FR-070`). Simple, transparent single-point coordination.
           </p>
         </div>
       </div>
 
-      {/* Payment & Cancellation Policy Cards */}
+      {/* Payment & Cancellation Policy Cards (FR-CXL-01) */}
       <div className="glass-panel p-10 rounded-3xl space-y-8 border border-amber-500/20">
         <h2 className="font-serif text-2xl font-bold text-amber-100 border-b border-amber-500/10 pb-4">
-          Payment Terms & Cancellation Policy
+          Governed Payment Terms & Cancellation Terms (FR-CXL-01)
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -69,23 +69,23 @@ export default function PricingExplainerPage() {
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Standard Payment Schedule</span>
             </h4>
-            <ul className="space-y-2 text-amber-100/70 list-disc list-inside leading-relaxed">
-              <li><strong>20% Advance Deposit:</strong> Payable upon accepting the branded quote to lock dates and homestay reservations.</li>
-              <li><strong>80% Balance Due:</strong> Payable 15 days before trip departure.</li>
-              <li><strong>Bookings inside 15 days:</strong> Require 100% advance payment.</li>
+            <ul className="space-y-2.5 text-amber-100/70 list-disc list-inside leading-relaxed font-sans">
+              <li><strong>40% Advance Deposit:</strong> Payable via Razorpay Payment Link upon accepting the quote to lock departure dates and homestay reservations.</li>
+              <li><strong>60% Balance Due:</strong> Payable strictly 15 days prior to trip departure.</li>
+              <li><strong>5% GST Line:</strong> Added as an explicit line item on all public quotes. Internal calculations are pre-GST.</li>
             </ul>
           </div>
 
           <div className="space-y-3 text-xs">
             <h4 className="font-bold text-amber-200 text-sm flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-orange-400" />
-              <span>Cancellation & Reschedule Terms</span>
+              <span>Cancellation Refund Structure</span>
             </h4>
-            <ul className="space-y-2 text-amber-100/70 list-disc list-inside leading-relaxed">
-              <li><strong>20% Advance is Non-Refundable:</strong> Covers non-cancellable homestay prepayments and permit processing.</li>
-              <li><strong>Cancellation 15+ Days Before:</strong> Balance returned minus 20% advance.</li>
-              <li><strong>Cancellation Within 15 Days:</strong> No refund; one free reschedule offered within 12 months.</li>
-              <li><strong>Whole-Booking Rule:</strong> One traveller cancelling triggers a whole-group reschedule or re-quote.</li>
+            <ul className="space-y-2.5 text-amber-100/70 list-disc list-inside leading-relaxed font-sans">
+              <li><strong>30+ Days Before Departure:</strong> 90% refund of total trip cost.</li>
+              <li><strong>15–30 Days Before Departure:</strong> 50% refund of total trip cost.</li>
+              <li><strong>Under 15 Days:</strong> Non-refundable (covers locked permits and non-cancellable homestay prepayments).</li>
+              <li><strong>Whole-Booking Cancellation:</strong> One person cancelling cancels or reschedules the entire group booking (`FR-088`).</li>
             </ul>
           </div>
         </div>
@@ -93,9 +93,9 @@ export default function PricingExplainerPage() {
 
       {/* Action CTA */}
       <div className="text-center space-y-6 pt-4">
-        <h2 className="font-serif text-3xl font-bold text-amber-100">Ready to Get a Quote for Your Group?</h2>
+        <h2 className="font-serif text-3xl font-bold text-amber-100">Ready to Request a Quote for Your Group?</h2>
         <p className="text-sm text-amber-100/70 max-w-lg mx-auto">
-          Share your headcount and preferred dates. We’ll issue a custom, branded PDF quote in under 30 minutes.
+          Share your group headcount (2–8 pax) and preferred dates. We’ll issue a custom, branded quote in under 30 minutes.
         </p>
         <Link
           href="/enquire"

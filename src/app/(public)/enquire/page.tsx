@@ -1,12 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { Users, Calendar, MapPin, CheckCircle2, ShieldAlert, PhoneCall, Send } from 'lucide-react';
+import { Users, Calendar, MapPin, CheckCircle2, ShieldAlert, PhoneCall, Send, Lock, ShieldCheck } from 'lucide-react';
 
 export default function EnquiryPage() {
   const [groupSize, setGroupSize] = useState<number>(4);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const getVehicleHint = (size: number) => {
+    if (size <= 3) return 'Sedan (Dzire / Etios)';
+    if (size <= 6) return '1 SUV (Innova / Scorpio-N)';
+    return '2 SUVs (2x Innova)';
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -14,15 +20,21 @@ export default function EnquiryPage() {
 
     const formData = new FormData(e.currentTarget);
     const honeypot = formData.get('website_url_hp') as string;
-    
+    const consent = formData.get('dpdpConsent');
+
     // Honeypot spam protection (FR-057)
     if (honeypot) {
       setSubmitted(true);
       return;
     }
 
-    if (groupSize < 4 || groupSize > 8) {
-      setErrorMsg('ShaSha Journeys exclusively operates for pre-formed private groups of 4 to 8 travellers.');
+    if (!consent) {
+      setErrorMsg('Please confirm DPDP consent for contact and permit handling to proceed.');
+      return;
+    }
+
+    if (groupSize < 2 || groupSize > 8) {
+      setErrorMsg('ShaSha Journeys exclusively operates for pre-formed private groups of 2 to 8 travellers.');
       return;
     }
 
@@ -39,10 +51,10 @@ export default function EnquiryPage() {
           <span>Organiser-First Qualification</span>
         </div>
         <h1 className="font-serif text-4xl font-bold text-amber-100">
-          Tell Us About Your Group
+          Tell Us About Your Private Group
         </h1>
         <p className="text-sm text-amber-100/70 leading-relaxed font-sans">
-          ShaSha Journeys is built for pre-formed private groups of 4 to 8. Share your headcount and dates, and founder Abhishek Saha will issue a custom quote in under 30 minutes.
+          ShaSha Journeys is built for pre-formed private groups of 2 to 8. Share your headcount and dates, and founder Abhishek Saha will issue a custom quote with full inclusion breakdowns.
         </p>
       </div>
 
@@ -53,17 +65,17 @@ export default function EnquiryPage() {
           </div>
           <h2 className="font-serif text-3xl font-bold text-amber-100">Enquiry Received!</h2>
           <p className="text-sm text-amber-100/80 max-w-md mx-auto leading-relaxed">
-            Thank you for reaching out. We have logged your group request for <strong>{groupSize} travellers</strong>. Founder Abhishek Saha will review your route details and issue a branded quote PDF to your email shortly.
+            Thank you for reaching out. We have logged your group request for <strong>{groupSize} travellers</strong> ({getVehicleHint(groupSize)}). Founder Abhishek Saha will review your route details and issue a branded quote PDF to your email shortly.
           </p>
           <div className="pt-4">
             <a
-              href="https://wa.me/"
+              href={`https://wa.me/?text=${encodeURIComponent(`Hello ShaSha Journeys, I just submitted an enquiry for a group of ${groupSize} pax.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs px-6 py-3 rounded-xl transition-colors"
             >
               <PhoneCall className="w-4 h-4" />
-              <span>Connect on WhatsApp</span>
+              <span>Continue on WhatsApp</span>
             </a>
           </div>
         </div>
@@ -81,7 +93,7 @@ export default function EnquiryPage() {
             </div>
           )}
 
-          {/* FIELD 1: Group Size (MUST BE FIRST) */}
+          {/* FIELD 1: Group Size (MUST BE FIRST - FR-050) */}
           <div className="space-y-3 p-6 rounded-2xl bg-amber-950/30 border border-amber-500/20">
             <div className="flex items-center justify-between">
               <label className="font-serif text-base font-bold text-amber-100 flex items-center gap-2">
@@ -89,12 +101,12 @@ export default function EnquiryPage() {
                 <span>1. How many travellers in your private group? *</span>
               </label>
               <span className="text-xs font-mono text-amber-400 font-bold bg-amber-950 px-3 py-1 rounded border border-amber-500/30">
-                {groupSize} Travellers ({groupSize <= 5 ? '1 Vehicle' : '2 Vehicles'})
+                {groupSize} Pax ({getVehicleHint(groupSize)})
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-3 pt-2">
-              {[4, 5, 6, 7, 8].map((size) => (
+            <div className="grid grid-cols-7 gap-2 pt-2">
+              {[2, 3, 4, 5, 6, 7, 8].map((size) => (
                 <button
                   key={size}
                   type="button"
@@ -105,12 +117,12 @@ export default function EnquiryPage() {
                       : 'glass-panel text-amber-200 hover:bg-slate-900 border-amber-500/20'
                   }`}
                 >
-                  {size} Pax
+                  {size}
                 </button>
               ))}
             </div>
             <p className="text-[11px] text-amber-200/50 font-mono">
-              Policy restriction: Group sizes below 4 or above 8 are rejected by policy (FR-023).
+              Vehicle assignment: 2–3 pax (Sedan), 4–6 pax (1 SUV), 7–8 pax (2 SUVs). Pax &lt; 2 or &gt; 8 rejected by policy.
             </p>
           </div>
 
@@ -123,11 +135,23 @@ export default function EnquiryPage() {
               name="packageSlug"
               className="w-full bg-slate-900 border border-amber-500/20 rounded-xl px-4 py-3 text-xs text-amber-100 focus:outline-none focus:border-amber-400 font-sans"
             >
-              <option value="manali-zanskar-manali">Manali–Zanskar–Manali (5N/6D)</option>
-              <option value="manali-zanskar-leh-kargil">Manali–Zanskar–Leh via Kargil (7N/8D)</option>
-              <option value="leh-circuit-short">Leh Circuit Short (6N/7D)</option>
-              <option value="adi-kailash-munsiyari">Adi Kailash — Munsiyari Circuit (9N/10D)</option>
-              <option value="adi-kailash-darma-valley">Adi Kailash — Darma Valley (9N/10D)</option>
+              <optgroup label="Banjar Valley Cluster (Launch First)">
+                <option value="banjar-valley-circuit">Banjar Valley Circuit (Jibhi–Shangarh–Tirthan, 4N/5D)</option>
+              </optgroup>
+              <optgroup label="Spiti Valley Cluster">
+                <option value="spiti-offbeat-loop-summer">Spiti Offbeat Loop — Summer (8N/9D)</option>
+                <option value="spiti-snow-leopard-winter">Spiti Snow Leopard — Winter (8N/9D)</option>
+              </optgroup>
+              <optgroup label="Ladakh & Zanskar Cluster">
+                <option value="leh-circuit-short">Leh Circuit — Short (6N/7D)</option>
+                <option value="leh-circuit-long">Leh Circuit — Long (9N/10D)</option>
+                <option value="manali-zanskar-leh-kargil">Manali–Zanskar–Leh via Kargil (7N/8D)</option>
+              </optgroup>
+              <optgroup label="Kumaon–Garhwal Cluster">
+                <option value="adi-kailash-munsiyari">Adi Kailash & Om Parvat — Munsiyari (9N/10D)</option>
+                <option value="adi-kailash-darma-valley">Adi Kailash & Om Parvat — Darma Valley (9N/10D)</option>
+                <option value="niti-valley-circuit">Niti Valley Circuit (6N/7D)</option>
+              </optgroup>
             </select>
           </div>
 
@@ -136,12 +160,12 @@ export default function EnquiryPage() {
             <div className="space-y-2">
               <label className="font-serif text-sm font-bold text-amber-100 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-amber-400" />
-                <span>3. Preferred Month / Dates</span>
+                <span>3. Preferred Month / Travel Window</span>
               </label>
               <input
                 type="text"
                 name="preferredDates"
-                placeholder="e.g. Mid-July 2027"
+                placeholder="e.g. June 2027 / Late October"
                 required
                 className="w-full bg-slate-900 border border-amber-500/20 rounded-xl px-4 py-3 text-xs text-amber-100 focus:outline-none focus:border-amber-400"
               />
@@ -150,12 +174,12 @@ export default function EnquiryPage() {
             <div className="space-y-2">
               <label className="font-serif text-sm font-bold text-amber-100 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-orange-400" />
-                <span>4. Group Base City</span>
+                <span>4. Group Origin City</span>
               </label>
               <input
                 type="text"
                 name="baseCity"
-                placeholder="e.g. New Delhi / Bengaluru / Mumbai"
+                placeholder="e.g. New Delhi / Bengaluru / Mumbai / Pune"
                 required
                 className="w-full bg-slate-900 border border-amber-500/20 rounded-xl px-4 py-3 text-xs text-amber-100 focus:outline-none focus:border-amber-400"
               />
@@ -165,7 +189,7 @@ export default function EnquiryPage() {
           {/* FIELD 5: Lead Booker Contact Info */}
           <div className="space-y-4 pt-4 border-t border-amber-500/10">
             <h3 className="font-serif text-base font-bold text-amber-100">
-              5. Lead Booker Information (The Organiser)
+              5. Lead Booker Information (The Group Organiser)
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -193,16 +217,20 @@ export default function EnquiryPage() {
             </div>
           </div>
 
-          {/* Nationality & Foreign National Checkbox (FR-052) */}
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-900/80 border border-amber-500/10">
+          {/* DPDP Act 2023 Consent Checkbox (FR-DOC-03) */}
+          <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-900/80 border border-amber-500/15">
             <input
               type="checkbox"
-              id="hasForeignNationals"
-              name="hasForeignNationals"
+              id="dpdpConsent"
+              name="dpdpConsent"
+              required
               className="mt-1 rounded bg-slate-950 border-amber-500/30 text-orange-500 focus:ring-0"
             />
-            <label htmlFor="hasForeignNationals" className="text-xs text-amber-200/80 cursor-pointer">
-              Our group includes <strong>foreign passport holders</strong> (triggers Protected Area Permit / PAP requirements in Zanskar & border circuits).
+            <label htmlFor="dpdpConsent" className="text-xs text-amber-200/80 cursor-pointer leading-relaxed">
+              <strong className="text-amber-100 flex items-center gap-1">
+                <Lock className="w-3 h-3 text-orange-400" /> DPDP Act 2023 Consent:
+              </strong>{' '}
+              I consent to ShaSha Journeys collecting my contact and group travel details strictly for issuing customized quotes and processing required mountain inner-line permits (`FR-095`).
             </label>
           </div>
 

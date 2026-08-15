@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { publicRepo } from '@/lib/db/publicRepo';
-import { Mountain, MapPin, Calendar, CheckCircle2, XCircle, ShieldAlert, PhoneCall, ArrowLeft, Users } from 'lucide-react';
+import { Mountain, MapPin, Calendar, CheckCircle2, XCircle, ShieldAlert, PhoneCall, ArrowLeft, Users, Car, Clock, ShieldCheck } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const revalidate = 86400; // 24 hours ISR
@@ -64,7 +64,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello ShaSha Journeys, I am interested in booking a private group trip for "${pkg.name}". We have a group of 4-8 pax.`
+    `Hello ShaSha Journeys, I am interested in booking a private group trip for "${pkg.name}". We have a group of ${pkg.minPax}–${pkg.maxPax} travellers.`
   );
 
   return (
@@ -100,12 +100,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
           <div className="flex items-center gap-2 text-xs font-mono text-amber-300">
             <Users className="w-4 h-4 text-orange-400" />
-            <span>Pre-Formed 4–8 Pax Groups Only</span>
+            <span>Pre-Formed {pkg.minPax}–{pkg.maxPax} Pax Groups Only</span>
           </div>
         </div>
 
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-amber-50">{pkg.name}</h1>
-        <p className="text-base text-amber-100/80 leading-relaxed">{pkg.summary}</p>
+        <p className="text-base text-amber-100/80 leading-relaxed max-w-4xl">{pkg.summary}</p>
 
         {/* Route Details Ribbon */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs font-mono text-amber-200/80 border-t border-amber-500/10">
@@ -118,76 +118,135 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             <span className="font-bold text-sm text-amber-100">{pkg.baseCity} → {pkg.endCity}</span>
           </div>
           <div>
-            <span className="block text-amber-400/60 text-[10px] uppercase">Season</span>
+            <span className="block text-amber-400/60 text-[10px] uppercase">Operating Season</span>
             <span className="font-bold text-sm text-amber-100">{pkg.operatingMonths}</span>
           </div>
           <div>
-            <span className="block text-amber-400/60 text-[10px] uppercase">Starting From</span>
+            <span className="block text-amber-400/60 text-[10px] uppercase">Indicative Price (+5% GST)</span>
             <span className="font-bold text-sm text-amber-100">₹{pkg.displayPriceFrom.toLocaleString('en-IN')} / pax</span>
           </div>
         </div>
+
+        {/* Permit & Freshness Banner (FR-DOC-04) */}
+        {pkg.permitType && (
+          <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/20 text-xs font-mono text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-amber-300">
+              <ShieldCheck className="w-4 h-4 text-orange-400 flex-shrink-0" />
+              <span>Permit Category: <strong>{pkg.permitType}</strong></span>
+            </div>
+            {pkg.permitLastVerified && (
+              <span className="text-[11px] text-amber-400/70">
+                Verified Fresh: {pkg.permitLastVerified}
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        {/* Left 2 Cols: Day-by-Day Itinerary */}
-        <div className="lg:col-span-2 space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-widest text-orange-400">Day-by-Day Schedule</span>
-            <h2 className="font-serif text-2xl font-bold text-amber-100">Route Breakdown & High Passes</h2>
-          </div>
+        {/* Left 2 Cols: Highlights & Day-by-Day Itinerary */}
+        <div className="lg:col-span-2 space-y-10">
+          {/* Highlights */}
+          {pkg.highlights && pkg.highlights.length > 0 && (
+            <div className="glass-panel p-6 rounded-2xl space-y-4 border border-amber-500/15">
+              <h2 className="font-serif text-xl font-bold text-amber-100">Circuit Highlights</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-amber-100/80">
+                {pkg.highlights.map((highlight, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+                    <span>{highlight}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
+          {/* Day-by-Day Schedule */}
           <div className="space-y-6">
-            {itineraryDays.map((day) => (
-              <div key={day.dayNumber} className="glass-panel p-6 rounded-2xl space-y-3 border border-amber-500/15">
-                <div className="flex items-center justify-between border-b border-amber-500/10 pb-3">
-                  <span className="text-xs font-mono font-bold text-orange-400 bg-orange-950/40 px-2.5 py-1 rounded">
-                    Day {day.dayNumber}
-                  </span>
-                  <div className="flex items-center gap-4 text-xs font-mono text-amber-300/70">
-                    <span>{day.altitudeM}m Altitude</span>
-                    <span>·</span>
-                    <span>~{day.driveHours}h Drive</span>
+            <div className="space-y-1">
+              <span className="text-xs font-mono uppercase tracking-widest text-orange-400">Day-by-Day Pacing</span>
+              <h2 className="font-serif text-2xl font-bold text-amber-100">Route Breakdown & High Passes</h2>
+            </div>
+
+            <div className="space-y-6">
+              {itineraryDays.map((day) => (
+                <div key={day.dayNumber} className="glass-panel p-6 rounded-2xl space-y-3 border border-amber-500/15">
+                  <div className="flex items-center justify-between border-b border-amber-500/10 pb-3">
+                    <span className="text-xs font-mono font-bold text-orange-400 bg-orange-950/40 px-2.5 py-1 rounded">
+                      Day {day.dayNumber}
+                    </span>
+                    <div className="flex items-center gap-4 text-xs font-mono text-amber-300/70">
+                      <span>{day.altitudeM}m Altitude</span>
+                      <span>·</span>
+                      <span>~{day.driveHours}h Drive</span>
+                    </div>
+                  </div>
+
+                  <h3 className="font-serif text-lg font-bold text-amber-100">{day.title}</h3>
+                  <p className="text-xs text-amber-100/70 leading-relaxed">{day.narrative}</p>
+
+                  <div className="pt-2 text-[11px] font-mono text-amber-200/60 flex items-center justify-between">
+                    <span>Overnight: <strong className="text-amber-100">{day.overnightAt}</strong></span>
+                    <span>
+                      Meals: {day.mealsIncluded.breakfast ? 'B ' : ''}
+                      {day.mealsIncluded.lunch ? 'L ' : ''}
+                      {day.mealsIncluded.dinner ? 'D' : ''}
+                    </span>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                <h3 className="font-serif text-lg font-bold text-amber-100">{day.title}</h3>
-                <p className="text-xs text-amber-100/70 leading-relaxed">{day.narrative}</p>
+          {/* Inclusions & Exclusions */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="glass-panel p-6 rounded-2xl space-y-3 border border-emerald-500/20 bg-emerald-950/10">
+              <h3 className="font-serif text-base font-bold text-emerald-300">What’s Included</h3>
+              <ul className="space-y-2 text-xs text-emerald-100/80">
+                {pkg.inclusions.map((inc, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                <div className="pt-2 text-[11px] font-mono text-amber-200/60 flex items-center justify-between">
-                  <span>Overnight: <strong className="text-amber-100">{day.overnightAt}</strong></span>
-                  <span>
-                    Meals: {day.mealsIncluded.breakfast ? 'B ' : ''}
-                    {day.mealsIncluded.lunch ? 'L ' : ''}
-                    {day.mealsIncluded.dinner ? 'D' : ''}
-                  </span>
-                </div>
-              </div>
-            ))}
+            <div className="glass-panel p-6 rounded-2xl space-y-3 border border-red-500/20 bg-red-950/10">
+              <h3 className="font-serif text-base font-bold text-red-300">What’s Excluded</h3>
+              <ul className="space-y-2 text-xs text-red-100/80">
+                {pkg.exclusions.map((exc, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                    <span>{exc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Right 1 Col: Inclusions & Direct Enquiry Card */}
+        {/* Right 1 Col: Booking & Enquire Box */}
         <div className="space-y-8">
-          {/* Booking & Enquire Box */}
           <div className="glass-panel p-6 rounded-2xl space-y-6 border border-amber-500/30 bg-gradient-to-b from-amber-950/30 to-slate-900 shadow-xl sticky top-24">
             <div>
-              <span className="block text-[10px] font-mono uppercase text-amber-400">Qualifying Starting Price</span>
+              <span className="block text-[10px] font-mono uppercase text-amber-400">Indicative Group Rate</span>
               <span className="text-3xl font-bold font-mono text-amber-100">
                 ₹{pkg.displayPriceFrom.toLocaleString('en-IN')}
               </span>
               <span className="block text-[11px] text-amber-200/50 mt-1">
-                GST-inclusive base rate. Exact price quoted per group size (4–8 pax).
+                Per person base sell rate (+5% GST explicit). Vehicle tiering automatically computed based on headcount ({pkg.minPax}–{pkg.maxPax} pax).
               </span>
             </div>
 
             <div className="space-y-3">
               <Link
-                href={`/enquire?package=${pkg.slug}`}
+                href={`/enquire?journey=${pkg.slug}`}
                 className="w-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-medium text-sm py-3.5 rounded-xl shadow-lg hover-lift transition-all flex items-center justify-center gap-2"
               >
                 <Users className="w-4 h-4" />
-                <span>Enquire for Your Group</span>
+                <span>Enquire For Your Group</span>
               </Link>
 
               <a
@@ -201,14 +260,25 @@ export default async function JourneyDetailPage({ params }: PageProps) {
               </a>
             </div>
 
-            {/* Terms Summary */}
+            {/* Vehicle Tiering Policy Note */}
             <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/10 space-y-2 text-[11px]">
               <div className="flex items-center gap-1.5 text-amber-300 font-medium">
-                <ShieldAlert className="w-4 h-4 text-orange-400" />
-                <span>Important Group Policy</span>
+                <Car className="w-4 h-4 text-orange-400" />
+                <span>Vehicle Tiering Rule</span>
               </div>
               <p className="text-amber-200/60 leading-snug">
-                Exactly one lead booker contracts for the group. <strong>One person cancelling cancels or reschedules the entire group booking</strong> (FR-088).
+                2–3 pax travel in Sedan (where applicable). 4–6 pax travel in 1 SUV. 7–8 pax travel in 2 SUVs (`FR-020`).
+              </p>
+            </div>
+
+            {/* Whole Group Cancellation Terms Summary (FR-088 / FR-CXL-01) */}
+            <div className="p-3.5 rounded-xl bg-orange-950/30 border border-orange-500/20 space-y-2 text-[11px]">
+              <div className="flex items-center gap-1.5 text-orange-300 font-medium">
+                <ShieldAlert className="w-4 h-4 text-orange-400" />
+                <span>Lead Booker Policy (FR-070/088)</span>
+              </div>
+              <p className="text-orange-200/60 leading-snug">
+                One lead booker contracts and pays 40% advance. Single individual cancellation cancels or reschedules the entire intact group booking.
               </p>
             </div>
           </div>

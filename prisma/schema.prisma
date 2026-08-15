@@ -1,0 +1,387 @@
+// prisma/schema.prisma — ShaSha Journeys Database Schema (TAD v1.1)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ----------------------------------------------------
+// CATALOGUE DOMAIN (Cost-free, Public-readable)
+// ----------------------------------------------------
+
+enum PublishState {
+  draft
+  published
+  archived
+  recce_blocked
+}
+
+model Cluster {
+  id        String    @id @default(cuid())
+  name      String    // Banjar Valley, Spiti Valley, Ladakh & Zanskar, Kumaon–Garhwal
+  baseCity  String    // Aut, Chandigarh, Manali/Leh, Haldwani/Rishikesh
+  journeys  Journey[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("clusters")
+}
+
+model Journey {
+  id                 String       @id @default(cuid())
+  clusterId          String
+  cluster            Cluster      @relation(fields: [clusterId], references: [id])
+  slug               String       @unique
+  title              String
+  durationNights     Int
+  durationDays       Int
+  routeSummary       String
+  bestWindow         String
+  brandIntro         String?
+  permitType         String?      // ILP, PAP, SDM Permit, DM Permit, etc.
+  permitLastVerified DateTime?    // Freshness flag (FR-DOC-04)
+  publishState       PublishState @default(draft)
+  seoTitle           String?
+  seoMeta            String?
+  ogImage            String?
+  heroMedia          String?
+  minPax             Int          @default(2)
+  maxPax             Int          @default(8)
+  variants           JourneyVariant[]
+  mediaAssets        MediaAsset[]
+  enquiries          Enquiry[]
+  permits            Permit[]
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  @@map("journeys")
+}
+
+model JourneyVariant {
+  id             String          @id @default(cuid())
+  journeyId      String
+  journey        Journey         @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  name           String          // Standard, Winter, Munsiyari vs Darma
+  season         String          // Summer, Winter, Monsoon
+  routeOverride  String?
+  notes          String?
+  days           JourneyDay[]
+  items          JourneyItem[]
+  costComponent  CostComponent?
+  pricingConfig  PricingConfig?
+  quotes         Quote[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@map("journey_variants")
+}
+
+model JourneyDay {
+  id          String         @id @default(cuid())
+  variantId   String
+  variant     JourneyVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  dayNo       Int
+  title       String
+  body        String
+  overnightAt String?
+  altitudeM   Int?
+  driveHours  Float?
+  breakfast   Boolean        @default(true)
+  lunch       Boolean        @default(false)
+  dinner      Boolean        @default(true)
+
+  @@map("journey_days")
+}
+
+enum ItemKind {
+  inclusion
+  exclusion
+  highlight
+}
+
+model JourneyItem {
+  id        String         @id @default(cuid())
+  variantId String
+  variant   JourneyVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  kind      ItemKind
+  text      String
+  sort      Int            @default(0)
+
+  @@map("journey_items")
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  journeyId String
+  journey   Journey  @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String
+  sort      Int      @default(0)
+
+  @@map("media_assets")
+}
+
+model Redirect {
+  id        String   @id @default(cuid())
+  fromSlug  String   @unique
+  toSlug    String
+  createdAt DateTime @default(now())
+
+  @@map("redirects")
+}
+
+// ----------------------------------------------------
+// PRICING DOMAIN (Cost-bearing — SERVER / ADMIN ONLY)
+// ----------------------------------------------------
+
+enum VehicleTier {
+  sedan
+  suv_single
+  suv_double
+}
+
+enum MarginBasis {
+  on_cost
+  on_sell
+}
+
+model CostComponent {
+  id                          String         @id @default(cuid())
+  variantId                   String         @unique
+  variant                     JourneyVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  vehicleDayRate              Float
+  stayCostPPNight             Float
+  mealsCostPPNight            Float
+  permitCostPP                Float
+  guideCostFlat               Float
+  miscCostFlat                Float
+  activityCostPP              Float
+  homestayOwned               Boolean        @default(false) // Owned-Jibhi flag (FR-PRC-04)
+  homestayMarginalCostPPNight Float?         // True bed cost (~700)
+  currency                    String         @default("INR")
+
+  @@map("cost_components")
+}
+
+model PricingConfig {
+  id               String         @id @default(cuid())
+  variantId        String         @unique
+  variant          JourneyVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  marginBasis      MarginBasis    @default(on_cost)
+  marginRate       Float          @default(0.25)
+  gstRate          Float          @default(0.05)
+  advancePct       Float          @default(0.40)
+  marginFloorWarn  Float          @default(15.0)
+  marginFloorBlock Float          @default(12.0)
+  priceVersion     Int            @default(1)
+
+  @@map("pricing_config")
+}
+
+// ----------------------------------------------------
+// ENQUIRY, QUOTE & BOOKING DOMAIN
+// ----------------------------------------------------
+
+model Consent {
+  id                  String               @id @default(cuid())
+  subjectContact      String               // email or phone
+  purpose             String               // enquiry_followup, permit_processing
+  grantedAt           DateTime             @default(now())
+  withdrawnAt         DateTime?
+  enquiries           Enquiry[]
+  travellerDocuments  TravellerDocument[]
+
+  @@map("consents")
+}
+
+enum EnquiryStatus {
+  new
+  quoted
+  won
+  lost
+}
+
+model Enquiry {
+  id          String        @id @default(cuid())
+  journeyId   String
+  journey     Journey       @relation(fields: [journeyId], references: [id])
+  name        String
+  phone       String
+  email       String
+  datesPref   String
+  groupSize   Int
+  vehiclePref String?
+  message     String?
+  sourceUtm   String?
+  consentId   String
+  consent     Consent       @relation(fields: [consentId], references: [id])
+  status      EnquiryStatus @default(new)
+  quotes      Quote[]
+  createdAt   DateTime      @default(now())
+
+  @@map("enquiries")
+}
+
+enum QuoteStatus {
+  draft
+  sent
+  accepted
+  advance_paid
+  confirmed
+  lapsed
+}
+
+model Quote {
+  id                 String         @id @default(cuid())
+  enquiryId          String
+  enquiry            Enquiry        @relation(fields: [enquiryId], references: [id])
+  variantId          String
+  variant            JourneyVariant @relation(fields: [variantId], references: [id])
+  groupSize          Int
+  vehicleTier        VehicleTier
+  perPersonSell      Float
+  groupTotalSell     Float
+  gstAmount          Float
+  totalWithGst       Float
+  inclusionsSnapshot String         // JSON
+  termsSnapshot      String         // JSON
+  priceVersion       Int
+  validityDate       DateTime
+  status             QuoteStatus    @default(draft)
+  version            Int            @default(1)
+  booking            Booking?
+  createdAt          DateTime       @default(now())
+
+  @@map("quotes")
+}
+
+enum BookingStatus {
+  pending_advance
+  confirmed
+  cancelled
+  completed
+}
+
+model Booking {
+  id                 String              @id @default(cuid())
+  quoteId            String              @unique
+  quote              Quote               @relation(fields: [quoteId], references: [id])
+  status             BookingStatus       @default(pending_advance)
+  advanceAmount      Float
+  balanceAmount      Float
+  payments           Payment[]
+  travellerDocuments TravellerDocument[]
+  createdAt          DateTime            @default(now())
+
+  @@map("bookings")
+}
+
+enum PaymentStatus {
+  created
+  paid
+  failed
+  refunded
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  bookingId      String
+  booking        Booking       @relation(fields: [bookingId], references: [id])
+  razorpayLinkId String?
+  amount         Float
+  status         PaymentStatus @default(created)
+  method         String?
+  paidAt         DateTime?
+  manualNote     String?
+  createdAt      DateTime      @default(now())
+
+  @@map("payments")
+}
+
+// ----------------------------------------------------
+// VENDORS, PERMITS, DOCUMENTS & OPS DOMAIN (FR-TLS-02..04)
+// ----------------------------------------------------
+
+enum VendorType {
+  ground_handler
+  driver_owner
+  homestay_host
+}
+
+model Vendor {
+  id                        String     @id @default(cuid())
+  name                      String
+  type                      VendorType
+  region                    String
+  contact                   String
+  rateNote                  String?
+  registeredSeatingCapacity Int?       // V1 blocking field
+  lastVerified              DateTime   @default(now())
+
+  @@map("vendors")
+}
+
+model Permit {
+  id               String   @id @default(cuid())
+  journeyId        String
+  journey          Journey  @relation(fields: [journeyId], references: [id])
+  permitType       String
+  issuingAuthority String
+  costPP           Float
+  lastVerified     DateTime @default(now())
+
+  @@map("permits")
+}
+
+model TravellerDocument {
+  id             String    @id @default(cuid())
+  bookingId      String
+  booking        Booking   @relation(fields: [bookingId], references: [id])
+  docType        String    // aadhaar, passport
+  storageKey     String    // points to encrypted docs/ bucket
+  retentionUntil DateTime
+  consentId      String
+  consent        Consent   @relation(fields: [consentId], references: [id])
+  createdAt      DateTime  @default(now())
+
+  @@map("traveller_documents")
+}
+
+model RecceBudget {
+  id         String   @id @default(cuid())
+  region     String   // Ladakh/Zanskar, Adi Kailash, Niti
+  plannedMin Float
+  plannedMax Float
+  actual     Float    @default(0)
+  notes      String?
+
+  @@map("recce_budgets")
+}
+
+model HomestayAlternate {
+  id       String @id @default(cuid())
+  village  String // Lingshed, Photoksar, Gunji, Shangarh, Mud
+  hostName String
+  capacity Int
+  contact  String
+  priority Int    @default(1)
+
+  @@map("homestay_alternates")
+}
+
+model AuditLog {
+  id       String   @id @default(cuid())
+  actor    String
+  entity   String
+  entityId String
+  action   String
+  before   String?  // JSON
+  after    String?  // JSON
+  at       DateTime @default(now())
+
+  @@map("audit_logs")
+}
