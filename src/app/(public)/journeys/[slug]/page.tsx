@@ -164,35 +164,72 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
           {/* Day-by-Day Schedule */}
           <div className="space-y-6">
-            <div className="space-y-1">
-              <span className="text-xs font-mono uppercase tracking-widest text-orange-400">Day-by-Day Pacing</span>
-              <h2 className="font-serif text-2xl font-bold text-amber-100">Route Breakdown & High Passes</h2>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-amber-500/15 pb-4">
+              <div className="space-y-1">
+                <span className="text-xs font-mono uppercase tracking-widest text-orange-400">Day-by-Day Pacing</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-amber-100">Detailed Route Breakdown</h2>
+              </div>
+
+              {itineraryDays.length > 0 && (
+                <div className="flex items-center gap-3 text-xs font-mono text-amber-300/80 bg-amber-950/40 px-3.5 py-2 rounded-xl border border-amber-500/20">
+                  <div>
+                    <span className="text-amber-400/60 block text-[10px] uppercase">Peak Elevation</span>
+                    <span className="font-bold text-amber-100">
+                      {Math.max(...itineraryDays.map((d) => d.altitudeM)).toLocaleString()}m
+                    </span>
+                  </div>
+                  <span className="text-amber-500/40">|</span>
+                  <div>
+                    <span className="text-amber-400/60 block text-[10px] uppercase">Total Transit Drive</span>
+                    <span className="font-bold text-amber-100">
+                      ~{itineraryDays.reduce((sum, d) => sum + d.driveHours, 0)}h
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="space-y-6">
               {itineraryDays.map((day) => (
-                <div key={day.dayNumber} className="glass-panel p-6 rounded-2xl space-y-3 border border-amber-500/15">
-                  <div className="flex items-center justify-between border-b border-amber-500/10 pb-3">
-                    <span className="text-xs font-mono font-bold text-orange-400 bg-orange-950/40 px-2.5 py-1 rounded">
-                      Day {day.dayNumber}
-                    </span>
-                    <div className="flex items-center gap-4 text-xs font-mono text-amber-300/70">
-                      <span>{day.altitudeM}m Altitude</span>
-                      <span>·</span>
-                      <span>~{day.driveHours}h Drive</span>
+                <div key={day.dayNumber} className="glass-panel p-6 rounded-2xl space-y-4 border border-amber-500/15 hover:border-amber-500/30 transition-all">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/10 pb-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-mono font-bold text-orange-400 bg-orange-950/60 px-3 py-1 rounded border border-orange-500/30">
+                        Day {day.dayNumber < 10 ? `0${day.dayNumber}` : day.dayNumber}
+                      </span>
+                      <span className="text-xs font-mono text-amber-300/90 flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-orange-400" />
+                        <span>~{day.driveHours}h drive</span>
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-xs font-mono text-amber-200/90 bg-slate-900/60 px-2.5 py-1 rounded border border-amber-500/10">
+                      <Mountain className="w-3.5 h-3.5 text-amber-400" />
+                      <span>{day.altitudeM.toLocaleString()}m Altitude</span>
                     </div>
                   </div>
 
-                  <h3 className="font-serif text-lg font-bold text-amber-100">{day.title}</h3>
-                  <p className="text-xs text-amber-100/70 leading-relaxed">{day.narrative}</p>
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-amber-100">{day.title}</h3>
+                  <p className="text-xs sm:text-sm text-amber-100/75 leading-relaxed">{day.narrative}</p>
 
-                  <div className="pt-2 text-[11px] font-mono text-amber-200/60 flex items-center justify-between">
-                    <span>Overnight: <strong className="text-amber-100">{day.overnightAt}</strong></span>
-                    <span>
-                      Meals: {day.mealsIncluded.breakfast ? 'B ' : ''}
-                      {day.mealsIncluded.lunch ? 'L ' : ''}
-                      {day.mealsIncluded.dinner ? 'D' : ''}
-                    </span>
+                  <div className="pt-3 border-t border-amber-500/10 text-xs font-mono text-amber-200/70 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
+                      <span>Overnight: <strong className="text-amber-100">{day.overnightAt}</strong></span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 text-[11px]">
+                      <span className="text-amber-400/60 mr-1">Meals:</span>
+                      <span className={`px-2 py-0.5 rounded border ${day.mealsIncluded.breakfast ? 'bg-emerald-950/50 border-emerald-500/30 text-emerald-300' : 'bg-slate-900/40 border-amber-500/10 text-amber-500/40'}`}>
+                        B
+                      </span>
+                      <span className={`px-2 py-0.5 rounded border ${day.mealsIncluded.lunch ? 'bg-emerald-950/50 border-emerald-500/30 text-emerald-300' : 'bg-slate-900/40 border-amber-500/10 text-amber-500/40'}`}>
+                        L
+                      </span>
+                      <span className={`px-2 py-0.5 rounded border ${day.mealsIncluded.dinner ? 'bg-emerald-950/50 border-emerald-500/30 text-emerald-300' : 'bg-slate-900/40 border-amber-500/10 text-amber-500/40'}`}>
+                        D
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
