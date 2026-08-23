@@ -34,9 +34,10 @@ All interface design and frontend code in this project MUST strictly apply the *
 - **[`frustration-checks`](file:///C:/Users/mkpra/.gemini/config/plugins/designer-skills/skills/frustration-checks/SKILL.md):** Zero-friction UX, no dead-end forms, clear error states, pre-filled WhatsApp handoffs.
 - **[`impeccable`](file:///C:/Users/mkpra/.gemini/config/plugins/designer-skills/skills/impeccable/SKILL.md):** Pixel-perfect precision, tight CSS discipline, zero decorative fluff.
 
-### Visual Identity Tokens: "Warm Himalayan Earth & Granite"
-* **Primary Accents:** Warm Terracotta (`hsl(16, 75%, 48%)`), Ochre Gold (`hsl(38, 85%, 52%)`).
-* **Surface Backgrounds:** Granite Slate (`hsl(215, 25%, 12%)`), Deep Obsidian (`hsl(220, 30%, 7%)`), Light Warm Sand (`hsl(40, 30%, 96%)`).
+### Visual Identity Tokens: "Kath-Kuni Himalayan Earth & Timber"
+* **Primary Accents:** Burnt Amber (`#B45309`), Deodar Green (`#1F5C4B`).
+* **Surface & Canvas:** Kath-Kuni Canvas (`#FBF8F3`), Sand Card (`#F4EFEA`), Warm Linen (`#E7DFD5`).
+* **Typography & Ink:** Ink Headings (`#2A2118`), Warm Body Text (`#57493B`).
 * **Typography:**
   * Headings: Elegant Editorial Serif (*Playfair Display* / *Cinzel*).
   * Body & UI: Crisp Clean Sans-Serif (*Plus Jakarta Sans* / *Inter*).

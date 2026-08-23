@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${playfair.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-amber-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-[#FBF8F3] text-[#57493B]">{children}</body>
     </html>
   );
 }

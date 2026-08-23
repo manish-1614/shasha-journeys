@@ -3,7 +3,7 @@ import { publicRepo } from '../publicRepo';
 
 describe('Detailed Itinerary Coverage & Validation Audit', () => {
   it('guarantees every published package returns a complete detailed itinerary matching its specified days count', async () => {
-    const packages = await publicRepo.listPackages();
+    const packages = await publicRepo.listAllPublicPackages();
     expect(packages.length).toBeGreaterThanOrEqual(8);
 
     for (const pkg of packages) {
@@ -34,7 +34,7 @@ describe('Detailed Itinerary Coverage & Validation Audit', () => {
   });
 
   it('guarantees no package returns generic 3-day fallback placeholder data', async () => {
-    const packages = await publicRepo.listPackages();
+    const packages = await publicRepo.listAllPublicPackages();
 
     for (const pkg of packages) {
       const days = await publicRepo.getItineraryDays(pkg.slug);
@@ -46,7 +46,7 @@ describe('Detailed Itinerary Coverage & Validation Audit', () => {
   });
 
   it('guarantees zero cost/margin fields exist within itinerary responses', async () => {
-    const packages = await publicRepo.listPackages();
+    const packages = await publicRepo.listAllPublicPackages();
 
     for (const pkg of packages) {
       const days = await publicRepo.getItineraryDays(pkg.slug);

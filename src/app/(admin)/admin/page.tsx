@@ -135,17 +135,17 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-10 pb-16">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/10 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#2A2118]/10 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-amber-400">
-            <Compass className="w-4 h-4 text-orange-500" />
+          <div className="flex items-center gap-2 text-xs font-mono text-[#B45309] font-medium">
+            <Compass className="w-4 h-4 text-[#B45309]" />
             <span>ShaSha Operator Console · Abhishek Saha</span>
           </div>
-          <h1 className="font-serif text-3xl font-bold text-amber-100 mt-1">Internal Operating Tools</h1>
+          <h1 className="font-serif text-3xl font-bold text-[#2A2118] mt-1">Internal Operating Tools</h1>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono bg-amber-950 px-3 py-1.5 rounded border border-amber-500/20 text-amber-300">
+          <span className="text-xs font-mono bg-[#F4EFEA] px-3 py-1.5 rounded border border-[#2A2118]/10 text-[#2A2118] font-bold">
             Target Season: 2027
           </span>
         </div>
@@ -153,35 +153,35 @@ export default function AdminDashboardPage() {
 
       {/* Operational Risk Banners */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-200 text-xs space-y-1">
-          <div className="flex items-center gap-2 font-bold text-amber-400">
-            <AlertTriangle className="w-4 h-4 text-amber-400" />
+        <div className="p-4 rounded-xl bg-[#B45309]/10 border border-[#B45309]/20 text-[#57493B] text-xs space-y-1">
+          <div className="flex items-center gap-2 font-bold text-[#B45309]">
+            <AlertTriangle className="w-4 h-4 text-[#B45309]" />
             <span>Permit Staleness Alert (&gt;90 Days — FR-DOC-04)</span>
           </div>
-          <p className="text-amber-200/70 leading-relaxed">
+          <p className="text-[#57493B] leading-relaxed">
             Zanskar Protected Area Permits (PAP) rules require re-verification before quoting foreign national groups.
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-orange-950/40 border border-orange-500/30 text-orange-200 text-xs space-y-1">
-          <div className="flex items-center gap-2 font-bold text-orange-400">
-            <ShieldAlert className="w-4 h-4 text-orange-400" />
+        <div className="p-4 rounded-xl bg-[#1F5C4B]/10 border border-[#1F5C4B]/20 text-[#57493B] text-xs space-y-1">
+          <div className="flex items-center gap-2 font-bold text-[#1F5C4B]">
+            <ShieldAlert className="w-4 h-4 text-[#1F5C4B]" />
             <span>Single-Homestay Capacity Check (FR-TLS-04)</span>
           </div>
-          <p className="text-orange-200/70 leading-relaxed">
+          <p className="text-[#57493B] leading-relaxed">
             Photoksar & Lingshed villages have 1 primary homestay each. Check homestay alternates register before confirming departure.
           </p>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-amber-500/10 pb-4 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-[#2A2118]/10 pb-4 overflow-x-auto">
         <button
           onClick={() => setActiveTab('calculator')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all ${
             activeTab === 'calculator'
-              ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md'
-              : 'glass-panel text-amber-200 hover:bg-slate-900 border-amber-500/20'
+              ? 'bg-[#B45309] text-white shadow-md'
+              : 'bg-white/80 text-[#57493B] hover:bg-[#F4EFEA] border border-[#2A2118]/15'
           }`}
         >
           <Calculator className="w-4 h-4" />
@@ -192,8 +192,8 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab('vendors')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all ${
             activeTab === 'vendors'
-              ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md'
-              : 'glass-panel text-amber-200 hover:bg-slate-900 border-amber-500/20'
+              ? 'bg-[#B45309] text-white shadow-md'
+              : 'bg-white/80 text-[#57493B] hover:bg-[#F4EFEA] border border-[#2A2118]/15'
           }`}
         >
           <Truck className="w-4 h-4" />
@@ -204,8 +204,8 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab('recce')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all ${
             activeTab === 'recce'
-              ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md'
-              : 'glass-panel text-amber-200 hover:bg-slate-900 border-amber-500/20'
+              ? 'bg-[#B45309] text-white shadow-md'
+              : 'bg-white/80 text-[#57493B] hover:bg-[#F4EFEA] border border-[#2A2118]/15'
           }`}
         >
           <DollarSign className="w-4 h-4" />
@@ -216,8 +216,8 @@ export default function AdminDashboardPage() {
           onClick={() => setActiveTab('homestays')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all ${
             activeTab === 'homestays'
-              ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md'
-              : 'glass-panel text-amber-200 hover:bg-slate-900 border-amber-500/20'
+              ? 'bg-[#B45309] text-white shadow-md'
+              : 'bg-white/80 text-[#57493B] hover:bg-[#F4EFEA] border border-[#2A2118]/15'
           }`}
         >
           <Home className="w-4 h-4" />
@@ -227,13 +227,13 @@ export default function AdminDashboardPage() {
 
       {/* TAB 1: UNIFIED COSTING CALCULATOR */}
       {activeTab === 'calculator' && (
-        <div className="glass-panel p-8 rounded-3xl space-y-8 border border-amber-500/20 shadow-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-amber-500/10 pb-4 gap-2">
+        <div className="glass-panel p-8 rounded-3xl space-y-8 border border-[#2A2118]/10 shadow-xl bg-white/90">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#2A2118]/10 pb-4 gap-2">
             <div className="flex items-center gap-2">
-              <Calculator className="w-5 h-5 text-orange-400" />
-              <h2 className="font-serif text-xl font-bold text-amber-100">Live Quoting & Margin Engine (TAD v1.1)</h2>
+              <Calculator className="w-5 h-5 text-[#B45309]" />
+              <h2 className="font-serif text-xl font-bold text-[#2A2118]">Live Quoting & Margin Engine (TAD v1.1)</h2>
             </div>
-            <span className="text-xs font-mono text-amber-400 bg-amber-950 px-3 py-1 rounded border border-amber-500/20">
+            <span className="text-xs font-mono text-[#B45309] bg-[#B45309]/10 px-3 py-1 rounded border border-[#B45309]/20 font-medium">
               FR-PRC-08: Pure Deterministic Model
             </span>
           </div>
@@ -242,13 +242,13 @@ export default function AdminDashboardPage() {
             {/* Controls */}
             <div className="space-y-6 lg:col-span-1">
               <div className="space-y-2">
-                <label className="text-xs font-mono text-amber-200 font-bold block">
+                <label className="text-xs font-mono text-[#2A2118] font-bold block">
                   Select Regional Cluster / Product:
                 </label>
                 <select
                   value={selectedCluster}
                   onChange={(e) => setSelectedCluster(e.target.value)}
-                  className="w-full bg-slate-900 border border-amber-500/30 rounded-xl px-4 py-2.5 text-xs text-amber-100 focus:outline-none"
+                  className="w-full bg-white border border-[#2A2118]/20 rounded-xl px-4 py-2.5 text-xs text-[#2A2118] focus:outline-none focus:border-[#B45309]"
                 >
                   <option value="banjar">Banjar Valley (Jibhi Base — Launch First)</option>
                   <option value="spiti">Spiti Valley (Chandigarh Base)</option>
@@ -258,7 +258,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-mono text-amber-200 font-bold block">
+                <label className="text-xs font-mono text-[#2A2118] font-bold block">
                   Group Size (2–8 Pax):
                 </label>
                 <div className="grid grid-cols-7 gap-1.5">
@@ -267,10 +267,10 @@ export default function AdminDashboardPage() {
                       key={size}
                       type="button"
                       onClick={() => setGroupSize(size)}
-                      className={`py-2 rounded-lg font-mono text-xs font-bold border ${
+                      className={`py-2 rounded-lg font-mono text-xs font-bold border transition-all ${
                         groupSize === size
-                          ? 'bg-orange-600 border-orange-400 text-white'
-                          : 'bg-slate-900 border-amber-500/20 text-amber-200 hover:bg-slate-800'
+                          ? 'bg-[#B45309] border-[#B45309] text-white shadow-sm'
+                          : 'bg-white border-[#2A2118]/15 text-[#57493B] hover:bg-[#F4EFEA]'
                       }`}
                     >
                       {size}
@@ -280,7 +280,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-mono text-amber-200 font-bold block">
+                <label className="text-xs font-mono text-[#2A2118] font-bold block">
                   Margin Basis & Rate:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -289,8 +289,8 @@ export default function AdminDashboardPage() {
                     onClick={() => { setMarginBasis('on_cost'); setMarginRate(0.25); }}
                     className={`py-2 rounded-lg font-mono text-xs border ${
                       marginBasis === 'on_cost'
-                        ? 'bg-amber-700 text-white border-amber-400 font-bold'
-                        : 'bg-slate-900 text-amber-200 border-amber-500/20'
+                        ? 'bg-[#B45309] text-white border-[#B45309] font-bold'
+                        : 'bg-white text-[#57493B] border-[#2A2118]/15'
                     }`}
                   >
                     25% On Cost
@@ -300,8 +300,8 @@ export default function AdminDashboardPage() {
                     onClick={() => { setMarginBasis('on_sell'); setMarginRate(0.20); }}
                     className={`py-2 rounded-lg font-mono text-xs border ${
                       marginBasis === 'on_sell'
-                        ? 'bg-amber-700 text-white border-amber-400 font-bold'
-                        : 'bg-slate-900 text-amber-200 border-amber-500/20'
+                        ? 'bg-[#B45309] text-white border-[#B45309] font-bold'
+                        : 'bg-white text-[#57493B] border-[#2A2118]/15'
                     }`}
                   >
                     20% On Sell
@@ -310,24 +310,24 @@ export default function AdminDashboardPage() {
               </div>
 
               {selectedCluster === 'banjar' && (
-                <div className="p-4 rounded-xl bg-orange-950/40 border border-orange-500/30 space-y-3">
+                <div className="p-4 rounded-xl bg-[#F4EFEA] border border-[#2A2118]/10 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-orange-300">ShaSha Owned Jibhi Property (FR-PRC-04)</span>
+                    <span className="text-xs font-mono font-bold text-[#2A2118]">ShaSha Owned Jibhi Property (FR-PRC-04)</span>
                     <input
                       type="checkbox"
                       checked={homestayOwned}
                       onChange={(e) => setHomestayOwned(e.target.checked)}
-                      className="rounded bg-slate-950 text-orange-500"
+                      className="rounded bg-white text-[#1F5C4B]"
                     />
                   </div>
                   {homestayOwned && (
                     <div className="space-y-1">
-                      <label className="text-[11px] text-amber-200/70 font-mono block">Marginal Bed Cost / PP / Night (₹):</label>
+                      <label className="text-[11px] text-[#57493B] font-mono block">Marginal Bed Cost / PP / Night (₹):</label>
                       <input
                         type="number"
                         value={homestayMarginalCost}
                         onChange={(e) => setHomestayMarginalCost(Number(e.target.value))}
-                        className="w-full bg-slate-900 border border-amber-500/30 rounded-lg px-3 py-1.5 font-mono text-xs text-amber-100"
+                        className="w-full bg-white border border-[#2A2118]/20 rounded-lg px-3 py-1.5 font-mono text-xs text-[#2A2118]"
                       />
                     </div>
                   )}
@@ -336,70 +336,70 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Calculations Breakdown */}
-            <div className="space-y-4 lg:col-span-1 glass-panel p-6 rounded-2xl border border-amber-500/15 text-xs font-mono">
-              <h3 className="font-bold text-amber-200 border-b border-amber-500/10 pb-2">Cost & Vehicle Breakdown</h3>
+            <div className="space-y-4 lg:col-span-1 glass-panel p-6 rounded-2xl border border-[#2A2118]/10 bg-[#F4EFEA] text-xs font-mono">
+              <h3 className="font-bold text-[#2A2118] border-b border-[#2A2118]/10 pb-2">Cost & Vehicle Breakdown</h3>
 
-              <div className="flex justify-between py-1">
-                <span className="text-amber-200/60">Vehicle Tier / Count:</span>
-                <span className="font-bold text-amber-100">{fullPricing.vehicleTier.toUpperCase()} ({fullPricing.vehicleCount} Veh)</span>
+              <div className="flex justify-between py-1 text-[#57493B]">
+                <span>Vehicle Tier / Count:</span>
+                <span className="font-bold text-[#2A2118]">{fullPricing.vehicleTier.toUpperCase()} ({fullPricing.vehicleCount} Veh)</span>
               </div>
-              <div className="flex justify-between py-1">
-                <span className="text-amber-200/60">Nominal Cost / Pax:</span>
-                <span>₹{fullPricing._costPerPax.toLocaleString('en-IN')}</span>
+              <div className="flex justify-between py-1 text-[#57493B]">
+                <span>Nominal Cost / Pax:</span>
+                <span className="text-[#2A2118]">₹{fullPricing._costPerPax.toLocaleString('en-IN')}</span>
               </div>
               {homestayOwned && selectedCluster === 'banjar' && (
-                <div className="flex justify-between py-1 text-emerald-400 font-bold">
+                <div className="flex justify-between py-1 text-[#1F5C4B] font-bold">
                   <span>True Cost / Pax (Marginal):</span>
                   <span>₹{fullPricing._trueCostPerPax.toLocaleString('en-IN')}</span>
                 </div>
               )}
-              <div className="flex justify-between py-1 border-t border-amber-500/10 text-amber-100">
+              <div className="flex justify-between py-1 border-t border-[#2A2118]/10 text-[#2A2118]">
                 <span>Base Sell Price / Pax:</span>
                 <span className="font-bold">₹{fullPricing.perPersonSell.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between py-1 text-amber-200/80">
+              <div className="flex justify-between py-1 text-[#57493B]">
                 <span>+ 5% GST / Group:</span>
                 <span>₹{fullPricing.gstAmount.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between py-2 border-t border-amber-500/10 text-amber-100 font-bold text-sm">
+              <div className="flex justify-between py-2 border-t border-[#2A2118]/10 text-[#2A2118] font-bold text-sm">
                 <span>Total Group With GST:</span>
-                <span className="text-orange-400">₹{fullPricing.totalWithGst.toLocaleString('en-IN')}</span>
+                <span className="text-[#B45309]">₹{fullPricing.totalWithGst.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between py-1 text-amber-300">
+              <div className="flex justify-between py-1 text-[#1F5C4B]">
                 <span>40% Advance Due:</span>
                 <span className="font-bold">₹{fullPricing.advanceDue.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             {/* Margin Status Indicator & Action */}
-            <div className="space-y-6 lg:col-span-1 flex flex-col justify-between glass-panel p-6 rounded-2xl border border-amber-500/20 bg-slate-900/60">
+            <div className="space-y-6 lg:col-span-1 flex flex-col justify-between glass-panel p-6 rounded-2xl border border-[#2A2118]/10 bg-white shadow-sm">
               <div className="space-y-3">
-                <span className="text-[10px] uppercase font-mono text-amber-400">Derived Gross Margin</span>
+                <span className="text-[10px] uppercase font-mono text-[#B45309] font-bold">Derived Gross Margin</span>
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-4xl font-bold font-mono text-amber-50">{fullPricing._margin}%</span>
+                    <span className="text-4xl font-bold font-mono text-[#2A2118]">{fullPricing._margin}%</span>
                     {homestayOwned && selectedCluster === 'banjar' && (
-                      <span className="block text-xs font-mono text-emerald-400 font-bold">True GM: {fullPricing._trueMargin}%</span>
+                      <span className="block text-xs font-mono text-[#1F5C4B] font-bold">True GM: {fullPricing._trueMargin}%</span>
                     )}
                   </div>
 
                   {marginEval.status === 'OK' && (
-                    <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-[#1F5C4B]/10 text-[#1F5C4B] border border-[#1F5C4B]/30">
                       ✅ OK (&ge;15%)
                     </span>
                   )}
                   {marginEval.status === 'WARN' && (
-                    <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-amber-950 text-amber-400 border border-amber-500/30">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-[#B45309]/10 text-[#B45309] border border-[#B45309]/30">
                       ⚠️ WARN (&lt;15%)
                     </span>
                   )}
                   {marginEval.status === 'BLOCKED' && (
-                    <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-red-950 text-red-400 border border-red-500/30">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-red-500/10 text-red-600 border border-red-500/30">
                       🔴 BLOCKED (&lt;12%)
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-amber-200/60 leading-snug">
+                <p className="text-[11px] text-[#57493B] leading-snug">
                   {marginEval.isBlocked
                     ? 'FR-034 Enforcement: Hard-blocked because derived margin is below the 12% floor.'
                     : marginEval.hasWarning
@@ -410,10 +410,10 @@ export default function AdminDashboardPage() {
 
               <button
                 disabled={marginEval.isBlocked}
-                className={`w-full py-3.5 rounded-xl font-bold text-xs shadow-lg transition-all flex items-center justify-center gap-2 ${
+                className={`w-full py-3.5 rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 ${
                   marginEval.isBlocked
-                    ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
-                    : 'bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 text-white'
+                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'
+                    : 'bg-[#B45309] hover:bg-[#92400E] text-white'
                 }`}
               >
                 <FileText className="w-4 h-4" />
@@ -427,35 +427,35 @@ export default function AdminDashboardPage() {
       {/* TAB 2: VENDORS & SEATING CAPACITY (V1) */}
       {activeTab === 'vendors' && (
         <div className="space-y-8">
-          <div className="glass-panel p-6 rounded-2xl border border-amber-500/20 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-amber-100">Partner Drivers & Vehicle Seating Capacity (V1)</h2>
+          <div className="glass-panel p-6 rounded-2xl border border-[#2A2118]/10 bg-white/90 space-y-4 shadow-sm">
+            <h2 className="font-serif text-xl font-bold text-[#2A2118]">Partner Drivers & Vehicle Seating Capacity (V1)</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {vendors.map((v) => (
-                <div key={v.id} className="p-4 rounded-xl bg-slate-900 border border-amber-500/15 space-y-2 text-xs font-mono">
+                <div key={v.id} className="p-4 rounded-xl bg-[#F4EFEA] border border-[#2A2118]/10 space-y-2 text-xs font-mono">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-amber-100">{v.name}</span>
-                    <span className="text-[10px] text-orange-400 bg-amber-950 px-2 py-0.5 rounded">{v.type}</span>
+                    <span className="font-bold text-[#2A2118]">{v.name}</span>
+                    <span className="text-[10px] text-[#B45309] bg-[#B45309]/10 px-2 py-0.5 rounded font-bold">{v.type}</span>
                   </div>
-                  <div className="text-amber-200/60">Region: {v.region}</div>
-                  <div className="text-amber-300 font-bold">Registered Capacity: {v.seatingCapacity} Seats</div>
-                  <div className="text-amber-200/50">Contact: {v.contact}</div>
+                  <div className="text-[#57493B]">Region: {v.region}</div>
+                  <div className="text-[#1F5C4B] font-bold">Registered Capacity: {v.seatingCapacity} Seats</div>
+                  <div className="text-[#57493B]/70">Contact: {v.contact}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="glass-panel p-6 rounded-2xl border border-amber-500/20 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-amber-100">Permits & Freshness Register (FR-DOC-04)</h2>
+          <div className="glass-panel p-6 rounded-2xl border border-[#2A2118]/10 bg-white/90 space-y-4 shadow-sm">
+            <h2 className="font-serif text-xl font-bold text-[#2A2118]">Permits & Freshness Register (FR-DOC-04)</h2>
             <div className="space-y-3">
               {permits.map((p) => (
-                <div key={p.id} className="p-4 rounded-xl bg-slate-900 border border-amber-500/15 flex items-center justify-between text-xs font-mono">
+                <div key={p.id} className="p-4 rounded-xl bg-[#F4EFEA] border border-[#2A2118]/10 flex items-center justify-between text-xs font-mono">
                   <div>
-                    <span className="font-bold text-amber-100 block">{p.journey}</span>
-                    <span className="text-amber-200/60">{p.type} · Authority: {p.authority}</span>
+                    <span className="font-bold text-[#2A2118] block">{p.journey}</span>
+                    <span className="text-[#57493B]">{p.type} · Authority: {p.authority}</span>
                   </div>
                   <div className="text-right">
-                    <span className="block font-bold text-amber-300">₹{p.costPP} / pax</span>
-                    <span className={`text-[10px] ${p.isStale ? 'text-red-400 font-bold' : 'text-emerald-400'}`}>
+                    <span className="block font-bold text-[#B45309]">₹{p.costPP} / pax</span>
+                    <span className={`text-[10px] ${p.isStale ? 'text-red-600 font-bold' : 'text-[#1F5C4B] font-bold'}`}>
                       {p.isStale ? '⚠️ Stale (>90 Days)' : `Verified: ${p.lastVerified}`}
                     </span>
                   </div>
@@ -468,19 +468,19 @@ export default function AdminDashboardPage() {
 
       {/* TAB 3: RECCE BUDGET TRACKER */}
       {activeTab === 'recce' && (
-        <div className="glass-panel p-6 rounded-2xl border border-amber-500/20 space-y-6">
-          <h2 className="font-serif text-xl font-bold text-amber-100">Recce Budget Tracker (FR-TLS-03)</h2>
+        <div className="glass-panel p-6 rounded-2xl border border-[#2A2118]/10 bg-white/90 space-y-6 shadow-sm">
+          <h2 className="font-serif text-xl font-bold text-[#2A2118]">Recce Budget Tracker (FR-TLS-03)</h2>
           <div className="space-y-4">
             {recceBudgets.map((b, idx) => (
-              <div key={idx} className="p-5 rounded-xl bg-slate-900 border border-amber-500/15 space-y-3 text-xs font-mono">
+              <div key={idx} className="p-5 rounded-xl bg-[#F4EFEA] border border-[#2A2118]/10 space-y-3 text-xs font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-amber-100 text-sm">{b.region}</span>
-                  <span className="px-2.5 py-1 rounded bg-amber-950 text-amber-400 font-bold text-[10px]">{b.status}</span>
+                  <span className="font-bold text-[#2A2118] text-sm">{b.region}</span>
+                  <span className="px-2.5 py-1 rounded bg-[#B45309]/10 text-[#B45309] font-bold text-[10px]">{b.status}</span>
                 </div>
-                <div className="grid grid-cols-3 gap-4 border-t border-amber-500/10 pt-2">
+                <div className="grid grid-cols-3 gap-4 border-t border-[#2A2118]/10 pt-2 text-[#57493B]">
                   <div>Planned Budget: ₹{(b.minBudget / 1000).toFixed(0)}k – ₹{(b.maxBudget / 1000).toFixed(0)}k</div>
                   <div>Actual Spend: ₹{b.actual.toLocaleString('en-IN')}</div>
-                  <div className="text-amber-200/70">{b.notes}</div>
+                  <div className="text-[#57493B]/80">{b.notes}</div>
                 </div>
               </div>
             ))}
@@ -490,17 +490,17 @@ export default function AdminDashboardPage() {
 
       {/* TAB 4: HOMESTAY ALTERNATES REGISTER */}
       {activeTab === 'homestays' && (
-        <div className="glass-panel p-6 rounded-2xl border border-amber-500/20 space-y-6">
-          <h2 className="font-serif text-xl font-bold text-amber-100">Single-Homestay Village Alternates Register (FR-TLS-04)</h2>
+        <div className="glass-panel p-6 rounded-2xl border border-[#2A2118]/10 bg-white/90 space-y-6 shadow-sm">
+          <h2 className="font-serif text-xl font-bold text-[#2A2118]">Single-Homestay Village Alternates Register (FR-TLS-04)</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {homestayAlternates.map((h, idx) => (
-              <div key={idx} className="p-5 rounded-xl bg-slate-900 border border-amber-500/15 space-y-2 text-xs font-mono">
+              <div key={idx} className="p-5 rounded-xl bg-[#F4EFEA] border border-[#2A2118]/10 space-y-2 text-xs font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-orange-400">{h.village}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">{h.status}</span>
+                  <span className="font-bold text-[#B45309]">{h.village}</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#1F5C4B]/10 text-[#1F5C4B] border border-[#1F5C4B]/30 font-bold">{h.status}</span>
                 </div>
-                <div className="text-amber-100">Primary: <strong>{h.primary}</strong></div>
-                <div className="text-amber-200/70">Alternate: <strong>{h.alternate}</strong></div>
+                <div className="text-[#2A2118]">Primary: <strong>{h.primary}</strong></div>
+                <div className="text-[#57493B]">Alternate: <strong>{h.alternate}</strong></div>
               </div>
             ))}
           </div>

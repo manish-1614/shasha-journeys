@@ -3,7 +3,7 @@ import { publicRepo } from '../publicRepo';
 
 describe('🔴 Cost Confidentiality Audit (NFR-SEC-01 / PRD v1.1)', () => {
   it('guarantees that listPackages output contains zero cost or margin fields across all clusters', async () => {
-    const packages = await publicRepo.listPackages();
+    const packages = await publicRepo.listAllPublicPackages();
     const forbiddenKeys = [
       'cost',
       'margin',

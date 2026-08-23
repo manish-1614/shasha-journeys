@@ -6,9 +6,7 @@ export type ClusterInfo = {
   baseCity: string;
   description: string;
   tag?: string;
-};
-
-export type PublicPackage = {
+};export type PublicPackage = {
   id: string;
   name: string;
   slug: string;
@@ -19,7 +17,7 @@ export type PublicPackage = {
   baseCity: string;
   endCity: string;
   difficulty: 'comfort' | 'explorer' | 'deep';
-  status: 'published' | 'recce_blocked' | 'draft';
+  status: 'published' | 'upcoming' | 'recce_blocked' | 'draft';
   displayPriceFrom: number; // GST-inclusive per-person indicative sell price
   summary: string;
   seoTitle: string;
@@ -73,9 +71,11 @@ export const MOCK_CLUSTERS: ClusterInfo[] = [
   },
 ];
 
-// All 13 Products across 4 Clusters per PRD v1.1 §5.3
+// All Products across 4 Clusters per PRD v1.1 §5.3
+// ONLY "Banjar Valley Circuit" and "Spiti Snow Leopard — Winter" are active published offerings.
+// Rest are marked 'upcoming' for Target Season 2027.
 export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
-  // 1. BANJAR VALLEY (Launch First)
+  // 1. BANJAR VALLEY (Active Published)
   {
     id: 'pkg-banjar-1',
     name: 'Banjar Valley Circuit (Jibhi–Shangarh–Tirthan)',
@@ -103,7 +103,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     exclusions: ['Transit to/from Aut', 'Lunches & personal cafes', 'Insurance & personal expenses'],
   },
 
-  // 2. SPITI VALLEY
+  // 2. SPITI VALLEY (1 Active Published, 1 Upcoming)
   {
     id: 'pkg-spiti-1',
     name: 'Spiti Offbeat Loop — Summer',
@@ -115,7 +115,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Chandigarh',
     endCity: 'Chandigarh',
     difficulty: 'explorer',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 34500,
     summary: 'Complete high pass loop via Shimla, Kinnaur, Tabo, Kaza, Langza, and Kunzum Pass to Manali.',
     seoTitle: 'Spiti Valley Summer Circuit 9 Days | ShaSha Journeys',
@@ -157,7 +157,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     exclusions: ['Personal extreme cold gear', 'Airfare to Chandigarh', 'Emergency evacuation coverage'],
   },
 
-  // 3. LADAKH & ZANSKAR
+  // 3. LADAKH & ZANSKAR (Upcoming 2027)
   {
     id: 'pkg-ladakh-1',
     name: 'Leh Circuit — Short',
@@ -169,7 +169,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Leh',
     endCity: 'Leh',
     difficulty: 'comfort',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 30500,
     summary: 'Acclimatised Leh exploration covering Nubra Valley, Pangong Tso, and Hemis Monastery.',
     seoTitle: 'Leh Circuit Short 7 Days — Private Group Trip | ShaSha Journeys',
@@ -195,7 +195,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Leh',
     endCity: 'Leh',
     difficulty: 'explorer',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 45900,
     summary: 'Deep Ladakh circuit adding Hanle Dark Sky Reserve, Tso Moriri lake, and Umling La pass option.',
     seoTitle: 'Leh Circuit Long with Hanle & Tso Moriri | ShaSha Journeys',
@@ -221,7 +221,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Manali',
     endCity: 'Leh',
     difficulty: 'explorer',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 35200,
     summary: 'Traverse the entire Zanskar corridor from Manali to Padum, Kargil, and Leh.',
     seoTitle: 'Manali to Zanskar & Leh Expedition | ShaSha Journeys',
@@ -260,7 +260,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     exclusions: [],
   },
 
-  // 4. KUMAON–GARHWAL
+  // 4. KUMAON–GARHWAL (Upcoming 2027)
   {
     id: 'pkg-kumaon-1',
     name: 'Adi Kailash & Om Parvat — Munsiyari',
@@ -272,7 +272,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Haldwani',
     endCity: 'Haldwani',
     difficulty: 'explorer',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 55250,
     summary: 'Sacred Kumaon pilgrimage to Adi Kailash, Om Parvat, and the high meadows of Munsiyari.',
     seoTitle: 'Adi Kailash & Munsiyari Tour Package | ShaSha Journeys',
@@ -298,7 +298,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Haldwani',
     endCity: 'Haldwani',
     difficulty: 'deep',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 53750,
     summary: 'Deep valley trek and road trip into Darma Valley, Panchachuli base, and Adi Kailash.',
     seoTitle: 'Adi Kailash & Darma Valley Journey | ShaSha Journeys',
@@ -324,7 +324,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
     baseCity: 'Rishikesh',
     endCity: 'Rishikesh',
     difficulty: 'explorer',
-    status: 'published',
+    status: 'upcoming',
     displayPriceFrom: 29500,
     summary: 'Border valley exploration of Niti, Gamshali, and Timarsain Mahadev in Upper Garhwal.',
     seoTitle: 'Niti Valley Garhwal Tour Package | ShaSha Journeys',
@@ -343,7 +343,7 @@ export const MOCK_PUBLIC_PACKAGES: PublicPackage[] = [
 
 export const publicRepo = {
   /**
-   * Retrieves all published packages. Recce-blocked and draft status are filtered out.
+   * Retrieves active published packages (Banjar Valley Circuit & Spiti Snow Leopard).
    */
   async listPackages(clusterId?: string): Promise<PublicPackage[]> {
     return MOCK_PUBLIC_PACKAGES.filter((p) => {
@@ -354,6 +354,24 @@ export const publicRepo = {
   },
 
   /**
+   * Retrieves upcoming packages scheduled for Target Season 2027.
+   */
+  async listUpcomingPackages(clusterId?: string): Promise<PublicPackage[]> {
+    return MOCK_PUBLIC_PACKAGES.filter((p) => {
+      if (p.status !== 'upcoming') return false;
+      if (clusterId && p.clusterId !== clusterId) return false;
+      return true;
+    });
+  },
+
+  /**
+   * Retrieves all non-draft public packages (published + upcoming) for audits & global views.
+   */
+  async listAllPublicPackages(): Promise<PublicPackage[]> {
+    return MOCK_PUBLIC_PACKAGES.filter((p) => p.status === 'published' || p.status === 'upcoming');
+  },
+
+  /**
    * Retrieves all available cluster metadata
    */
   async getClusters(): Promise<ClusterInfo[]> {
@@ -361,11 +379,11 @@ export const publicRepo = {
   },
 
   /**
-   * Retrieves a single published package by slug. Returns null if recce_blocked or draft.
+   * Retrieves a single public package by slug. Returns null if recce_blocked or draft.
    */
   async getPackage(slug: string): Promise<PublicPackage | null> {
     const pkg = MOCK_PUBLIC_PACKAGES.find((p) => p.slug === slug);
-    if (!pkg || pkg.status !== 'published') {
+    if (!pkg || (pkg.status !== 'published' && pkg.status !== 'upcoming')) {
       return null;
     }
     return pkg;
